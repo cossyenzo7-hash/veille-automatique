@@ -1,0 +1,20 @@
+name: Test notification Pushover
+
+on:
+  workflow_dispatch:
+
+jobs:
+  notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer une notification
+        env:
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+        run: |
+          curl -s \
+            --form-string "token=$PUSHOVER_TOKEN" \
+            --form-string "user=$PUSHOVER_USER" \
+            --form-string "title=Veille automatique" \
+            --form-string "message=Test réussi : GitHub peut envoyer une notification sur ton iPhone !" \
+            https://api.pushover.net/1/messages.json
